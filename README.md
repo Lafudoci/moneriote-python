@@ -1,21 +1,31 @@
 # Moneriote-python
 
+> [!WARNING]
+> **This project is no longer maintained and will be archived.**
+>
+> The public "opennode" service it powered (`opennode.xmr-tw.org:18089`) has been shut down for security reasons
+> and its DNS records have been removed. Wallets still configured with that address will no longer connect.
+>
+> Pointing a public hostname at randomly selected third-party RPC nodes is no longer a practice we can recommend:
+>
+> - The operators of the selected nodes are unknown and cannot be vetted.
+> - The Monero network now hosts large numbers of suspected spy nodes that log client IP addresses and try to link
+>   them to broadcast transactions. Ban lists help, but such nodes can rotate IPs faster than lists are updated.
+> - Plain HTTP RPC exposes wallet requests to anyone on the network path.
+>
+> **What to use instead**
+>
+> 1. Run your own node. This is always the best option for privacy.
+> 2. Use a remote node whose operator you know and trust, preferably over HTTPS or Tor. For example, the nodes
+>    run by xmr-tw.org are listed at <https://xmr-tw.org/nodes/>.
+>
+> The code below is kept for historical reference only. Please do not deploy it to serve a public hostname.
+
 moneriote-python is a Python script to maintain DNS records of monero nodes with their RPC port open. It actively scans 
 the Monero network through `monerod` and manages DNS records.
 
-An example is the remote node service [node.moneroworld.com](https://moneroworld.com/):
-
-```
-dig A node.moneroworld.com
-
-;; ANSWER SECTION:
-node.moneroworld.com.	3600	IN	CNAME	opennode.xmr-tw.org.
-opennode.xmr-tw.org.	300	IN	A	69.94.198.240
-opennode.xmr-tw.org.	300	IN	A	91.121.57.211
-opennode.xmr-tw.org.	300	IN	A	139.59.59.176
-opennode.xmr-tw.org.	300	IN	A	139.99.195.96
-opennode.xmr-tw.org.	300	IN	A	212.83.130.45
-```
+It previously powered remote node hostnames such as `opennode.xmr-tw.org` and `node.moneroworld.com`, both of which
+are no longer in service.
 
 Supports the following DNS providers: [Cloudflare](https://www.cloudflare.com/), [TransIP](https://transip.nl)
 
